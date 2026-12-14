@@ -415,6 +415,39 @@
 		}
 	});
 
+	const cartCatalogStorageKey = 'nordly:cart-catalog';
+	const saveCartCatalogState = root => {
+		const catalog = root?.querySelector('[data-cart-catalog]');
+		if (!catalog) return;
+		const state = {
+			open: !catalog.hidden,
+			search: catalog.querySelector('[data-cart-catalog-search]')?.value || '',
+			category: catalog.querySelector('[data-cart-catalog-category]')?.value || 'all'
+		};
+		try {
+			if (!state.open && !state.search && state.category === 'all') sessionStorage.removeItem(cartCatalogStorageKey);
+			else sessionStorage.setItem(cartCatalogStorageKey, JSON.stringify(state));
+		} catch { /* Storage may be disabled by the browser. */ }
+	};
+	const restoreCartCatalogState = root => {
+		const catalog = root?.querySelector('[data-cart-catalog]');
+		const suggestions = root?.querySelector('[data-cart-suggestions]');
+		if (!catalog || !suggestions) return;
+		try {
+			const saved = JSON.parse(sessionStorage.getItem(cartCatalogStorageKey) || 'null');
+			if (!saved || typeof saved !== 'object') return;
+			const search = catalog.querySelector('[data-cart-catalog-search]');
+			const category = catalog.querySelector('[data-cart-catalog-category]');
+			const categories = new Set(['all', ...[...(category?.options || [])].map(option => option.value)]);
+			if (search && typeof saved.search === 'string') search.value = saved.search;
+			if (category) category.value = categories.has(saved.category) ? saved.category : 'all';
+			catalog.hidden = saved.open !== true;
+			suggestions.hidden = saved.open === true;
+			root.querySelector('[data-show-cart-catalog]')?.setAttribute('aria-expanded', String(saved.open === true));
+			updateCartCatalog(root);
+		} catch { /* Ignore malformed or unavailable session storage. */ }
+	};
+
 	const updateCartCatalog = root => {
         const catalog = root?.querySelector('[data-cart-catalog]');
         if (!catalog) return;
@@ -451,21 +484,39 @@
             catalog.hidden = false;
             openButton.setAttribute('aria-expanded', 'true');
             updateCartCatalog(root);
+            saveCartCatalogState(root);
             catalog.querySelector('[data-cart-catalog-search]')?.focus({ preventScroll: true });
         } else if (backButton && catalog && suggestions) {
             catalog.hidden = true;
             suggestions.hidden = false;
             root.querySelector('[data-show-cart-catalog]')?.setAttribute('aria-expanded', 'false');
             root.querySelector('[data-show-cart-catalog]')?.focus({ preventScroll: true });
+            saveCartCatalogState(root);
         }
     });
 
     document.addEventListener('input', event => {
-        if (event.target.matches('[data-cart-catalog-search]')) updateCartCatalog(event.target.closest('.cart-addons'));
+        if (event.target.matches('[data-cart-catalog-search]')) {
+            const root = event.target.closest('.cart-addons');
+            updateCartCatalog(root);
+            saveCartCatalogState(root);
+        }
     });
     document.addEventListener('change', event => {
-        if (event.target.matches('[data-cart-catalog-category]')) updateCartCatalog(event.target.closest('.cart-addons'));
+        if (event.target.matches('[data-cart-catalog-category]')) {
+            const root = event.target.closest('.cart-addons');
+            updateCartCatalog(root);
+            saveCartCatalogState(root);
+        }
     });
+
+    document.querySelectorAll('.cart-addons').forEach(restoreCartCatalogState);
+    const cartCatalogObserver = new MutationObserver(mutations => mutations.forEach(mutation => mutation.addedNodes.forEach(node => {
+        if (!(node instanceof Element)) return;
+        if (node.matches('.cart-addons')) restoreCartCatalogState(node);
+        node.querySelectorAll?.('.cart-addons').forEach(restoreCartCatalogState);
+    })));
+    cartCatalogObserver.observe(document.body, { childList: true, subtree: true });
 
     document.addEventListener('submit', async event => {
 		const form = event.target;
