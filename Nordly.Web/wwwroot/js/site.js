@@ -52,6 +52,19 @@
 		if (input && /^[0-9]{6}$/.test(input.value) && !input.form.querySelector('button').disabled) input.form.requestSubmit();
 	});
 
+	// Krysset i søkefelt og nedtrekkslister setter feltet tilbake til start og sier fra til resten av siden.
+	document.addEventListener('click', event => {
+		const button = event.target.closest('.field-clear');
+		const field = button?.closest('.clearable')?.querySelector('input, select');
+		if (!field) return;
+		event.preventDefault();
+		if (field.tagName === 'SELECT') field.selectedIndex = 0;
+		else field.value = '';
+		field.dispatchEvent(new Event('input', { bubbles: true }));
+		field.dispatchEvent(new Event('change', { bubbles: true }));
+		field.focus({ preventScroll: true });
+	});
+
 	const copyButton = document.querySelector('[data-copy]');
 	if (copyButton) {
 		const label = copyButton.querySelector('[data-copy-label]');

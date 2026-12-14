@@ -37,7 +37,7 @@ dotnet test Nordly.sln
 ## Hva testene sjekker
 
 - **NUnit:** Regler for varer og ordre, handlekurv, frakt, betaling, migreringer og PostgreSQL.
-- **Playwright:** Produktsøk, filter og krysset som fjerner filteret, handlekurv, endring av antall, retur fra betaling, fraktkalkulator, kundeservice-lenker, innloggingspanelet og innloggingssiden.
+- **Playwright:** Produktsøk, filter og krysset som fjerner filteret, krysset i søk og sortering, handlekurv, endring av antall, retur fra betaling, fraktkalkulator, kundeservice-lenker, innloggingspanelet og innloggingssiden.
 
 Nettlesertestene gjennomfører ikke en Stripe-betaling. Når du endrer «Kjøp nå» eller «Betal», må du prøve dem for hånd med en Stripe-testnøkkel som starter med `sk_test_`. Innloggingens e-postkode må også prøves for hånd. Det krever en Brevo-nøkkel.
 
