@@ -357,7 +357,8 @@
 		loginDrawer.querySelector('h2').textContent = copy.querySelector('h1')?.textContent.trim() || 'Logg inn';
 		loginBody.replaceChildren(...[copy.querySelector('.info-lead'), card].filter(Boolean));
 		loginBody.removeAttribute('aria-busy');
-		loginBody.querySelector('[autofocus], input:not([type="hidden"])')?.focus();
+		loginBody.querySelector('[autofocus], input:not([type="hidden"])')?.focus({ preventScroll: true });
+		loginBody.scrollIntoView({ block: 'nearest' });
 	};
 	// Innloggingen har en grense for antall forespørsler, så e-poststeget hentes bare én gang og gjenbrukes.
 	const loadLogin = async (url, options) => {

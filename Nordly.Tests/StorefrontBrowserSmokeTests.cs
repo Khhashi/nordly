@@ -238,6 +238,22 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Login_Panel_Shows_What_An_Account_Gives_And_Lets_You_Keep_Shopping()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.GotoAsync(_baseUrl);
+        await Page.Locator(".nav-links a", new() { HasText = "Logg inn" }).ClickAsync();
+
+        var drawer = Page.Locator(".login-drawer");
+        await Expect(drawer.Locator("#Email")).ToBeVisibleAsync();
+        await Expect(drawer.Locator(".login-perks li")).ToHaveCountAsync(3);
+
+        await drawer.GetByRole(AriaRole.Button, new() { Name = "Fortsett å handle" }).ClickAsync();
+        await Expect(drawer).ToBeHiddenAsync();
+        Assert.That(new Uri(Page.Url).AbsolutePath, Is.EqualTo("/"));
+    }
+
+    [Test]
     public async Task Adding_Product_Updates_Cart_And_Persists_Across_Pages()
     {
         await Page.GotoAsync(_baseUrl);
