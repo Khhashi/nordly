@@ -65,6 +65,13 @@
         <div class="cart-drawer-head"><h2>Handlekurv</h2><button type="button" data-close-drawer aria-label="Lukk handlekurven">×</button></div>
         <div class="cart-drawer-body" data-drawer-body></div>
     </dialog>
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <dialog class="login-drawer" aria-labelledby="login-drawer-title">
+            <div class="cart-drawer-head"><h2 id="login-drawer-title">Logg inn</h2><button type="button" data-close-drawer aria-label="Lukk innloggingen">×</button></div>
+            <div class="login-drawer-body" data-login-body></div>
+        </dialog>
+    }
 
     <script src="~/js/site.js" asp-append-version="true"></script>
 

@@ -217,6 +217,27 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Login_Opens_In_A_Side_Panel_Without_Leaving_The_Page()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.GotoAsync(_baseUrl);
+        await Page.Locator(".nav-links a", new() { HasText = "Logg inn" }).ClickAsync();
+
+        var drawer = Page.Locator(".login-drawer");
+        await Expect(drawer).ToBeVisibleAsync();
+        await Expect(drawer.Locator("#Email")).ToBeFocusedAsync();
+        Assert.That(new Uri(Page.Url).AbsolutePath, Is.EqualTo("/"));
+
+        await drawer.Locator("#Email").FillAsync("test@example.com");
+        await drawer.GetByRole(AriaRole.Button, new() { Name = "Send kode" }).ClickAsync();
+        await Expect(drawer.Locator("[role=alert]")).ToContainTextAsync("midlertidig utilgjengelig");
+        Assert.That(new Uri(Page.Url).AbsolutePath, Is.EqualTo("/"));
+
+        await drawer.GetByRole(AriaRole.Button, new() { Name = "Lukk innloggingen" }).ClickAsync();
+        await Expect(drawer).ToBeHiddenAsync();
+    }
+
+    [Test]
     public async Task Adding_Product_Updates_Cart_And_Persists_Across_Pages()
     {
         await Page.GotoAsync(_baseUrl);
