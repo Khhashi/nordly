@@ -610,7 +610,7 @@
 		let filter = filterFromUrl(params.get('filter'));
 		const term = params.get('q') || '';
 		const sort = sortFromUrl(params.get('sort'));
-		if (!params.has('filter') && !params.has('category') && !params.has('q') && !params.has('sort')) {
+		if (!params.has('filter') && !params.has('category') && !params.has('q')) {
 			if (window.location.hash === '#new-arrivals') filter = 'new';
 			if (window.location.hash === '#offers') filter = 'sale';
 		}
