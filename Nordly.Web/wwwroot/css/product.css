@@ -29,7 +29,7 @@
 .detail-promises p { color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
 .detail-promises strong { color: var(--ink); font-weight: 600; }
 
-.detail-sticky-action { bottom: max(0.5rem, env(safe-area-inset-bottom)); left: 50%; max-width: 28rem; padding: 0 1rem; position: fixed; transform: translateX(-50%); width: 100%; z-index: 20; }
+.detail-sticky-action { bottom: max(0rem, calc(env(safe-area-inset-bottom) - 0.5rem)); left: 50%; max-width: 28rem; padding: 0 1rem; position: fixed; transform: translateX(-50%); width: 100%; z-index: 20; }
 .detail-sticky-action .primary-btn { box-shadow: 0 8px 28px rgb(29 37 32 / 0.3); justify-content: space-between; width: 100%; }
 
 .product-specifications, .detail-story { border-top: 1px solid var(--line); display: grid; gap: 1.5rem clamp(2rem, 6vw, 5.5rem); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin-top: 4rem; padding-top: 2rem; }
