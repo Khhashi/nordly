@@ -72,6 +72,15 @@ p { margin: 0; text-wrap: pretty; }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
+/* Felt med et lite × som setter feltet tilbake til start. Krysset vises bare når noe er skrevet eller valgt. */
+.clearable { align-items: center; display: inline-flex; min-width: 0; position: relative; }
+.clearable > input:not([type="hidden"]) { padding-right: 2.5rem; }
+.clearable > select:not([multiple]) { padding-right: 4rem; }
+.field-clear { align-items: center; background: transparent; border: 0; border-radius: 50%; color: var(--ink); display: inline-flex; font-size: 1.15rem; height: 1.75rem; justify-content: center; line-height: 1; padding: 0; position: absolute; right: 0.6rem; width: 1.75rem; }
+.clearable select ~ .field-clear { right: 2.15rem; }
+.field-clear:hover { background: var(--mist); }
+.clearable:has(input:placeholder-shown) .field-clear, .clearable:has(option:first-child:checked) .field-clear { display: none; }
+.clearable input[type="search"]::-webkit-search-cancel-button { appearance: none; }
 .visually-hidden { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
 
 .text-link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }

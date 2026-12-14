@@ -56,18 +56,21 @@
 		</div>
 		<div class="catalog-tools">
 			<div class="search-field-wrap" id="catalog-search">
-				<label class="search-field"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg><input id="product-search" type="search" role="combobox" aria-haspopup="listbox" placeholder="Søk i sortimentet" aria-label="Søk i produkter" autocomplete="off" aria-autocomplete="list" aria-controls="product-suggestions" aria-expanded="false" /></label>
+				<label class="search-field clearable"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg><input id="product-search" type="search" role="combobox" aria-haspopup="listbox" placeholder="Søk i sortimentet" aria-label="Søk i produkter" autocomplete="off" aria-autocomplete="list" aria-controls="product-suggestions" aria-expanded="false" /><button class="field-clear" type="button" aria-label="Tøm søket">×</button></label>
 				<div id="product-suggestion-panel" class="product-suggestion-panel" hidden>
 					<ul id="product-suggestions" class="product-suggestions" role="listbox" aria-label="Produktforslag"></ul>
 					<button id="product-suggestion-all" class="product-suggestion-all" type="button" hidden></button>
 				</div>
 			</div>
 			<label class="catalog-sort-label" for="product-sort">Sorter</label>
+			<span class="clearable catalog-sort-wrap">
 			<select id="product-sort" class="catalog-sort" aria-label="Sorter produkter">
 				<option value="default">Anbefalt</option>
 				<option value="price-ascending">Pris: lav til høy</option>
 				<option value="price-descending">Pris: høy til lav</option>
 			</select>
+			<button class="field-clear" type="button" aria-label="Tilbake til anbefalt sortering">×</button>
+			</span>
 		</div>
 	</div>
 	<div class="category-tabs" role="group" aria-label="Filtrer produkter etter kategori">

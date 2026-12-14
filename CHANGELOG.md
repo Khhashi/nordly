@@ -5,6 +5,7 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 ## [Unreleased]
 
 ### Lagt til
+- Lite × inne i søkefeltene og nedtrekkslistene i butikken og handlekurven. Det tømmer søket eller setter valget tilbake til start
 - «Logg inn» åpner et panel fra siden, som handlekurven. Du logger inn uten å forlate siden, og blir værende der etterpå
 - Lite kryss på valgt kategori, Nyheter og Tilbud. Trykk på det for å se alle varer igjen, uten å miste søket
 

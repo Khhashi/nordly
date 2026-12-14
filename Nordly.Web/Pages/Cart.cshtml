@@ -151,15 +151,15 @@
                             </div>
                             <div class="cart-catalog-filters">
                                 <label class="visually-hidden" for="cart-catalog-search">Søk i alle produkter</label>
-                                <input id="cart-catalog-search" type="search" placeholder="Søk etter produkt" autocomplete="off" data-cart-catalog-search />
+                                <span class="clearable"><input id="cart-catalog-search" type="search" placeholder="Søk etter produkt" autocomplete="off" data-cart-catalog-search /><button class="field-clear" type="button" aria-label="Tøm søket">×</button></span>
                                 <label class="visually-hidden" for="cart-catalog-category">Filtrer på kategori</label>
-                                <select id="cart-catalog-category" data-cart-catalog-category>
+                                <span class="clearable"><select id="cart-catalog-category" data-cart-catalog-category>
                                     <option value="all">Alle kategorier</option>
                                     @foreach (var category in StorefrontCatalog.Products.Select(product => product.Category).Distinct().OrderBy(category => category))
                                     {
                                         <option value="@category">@category</option>
                                     }
-                                </select>
+                                </select><button class="field-clear" type="button" aria-label="Vis alle kategorier">×</button></span>
                             </div>
                             <p class="cart-catalog-count" data-cart-catalog-count aria-live="polite">@StorefrontCatalog.Products.Count produkter</p>
                             <div class="cart-catalog-list" data-cart-catalog-list>
