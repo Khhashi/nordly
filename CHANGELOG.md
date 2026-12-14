@@ -4,6 +4,9 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Lagt til
+- Lite kryss på valgt kategori, Nyheter og Tilbud. Trykk på det for å se alle varer igjen, uten å miste søket
+
 ## [1.2.0] - 2026-12-10
 
 ### Endret

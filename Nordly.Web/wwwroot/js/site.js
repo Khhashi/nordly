@@ -555,6 +555,11 @@
 	const setPressed = (button, selected) => {
 		button.classList.toggle('active', selected);
 		button.setAttribute('aria-pressed', String(selected));
+		// Alle har ikke kryss. De andre forteller at et nytt trykk fjerner filteret.
+		if (button.querySelector('.tab-clear')) {
+			if (selected) button.title = `Fjern filteret ${button.textContent.replace('×', '').trim()}`;
+			else button.removeAttribute('title');
+		}
 	};
 	const syncCategoryButtons = () => {
 		tabs.forEach(tab => setPressed(tab, selectedFilter === 'all' && tab.dataset.category === selectedCategory));
@@ -706,13 +711,19 @@
 		if (before) animateCards(before);
 	};
 
-	tabs.forEach(tab => tab.addEventListener('click', () => {
+	const selectCategory = category => {
 		selectedFilter = 'all';
-		selectedCategory = tab.dataset.category || 'all';
+		selectedCategory = category || 'all';
 		syncCategoryButtons();
 		updateProducts();
 		closeSuggestions();
 		updateUrl();
+	};
+
+	// Trykk på en valgt kategori (krysset) går tilbake til Alle, så kunden slipper å lete etter Alle-knappen.
+	tabs.forEach(tab => tab.addEventListener('click', () => {
+		const category = tab.dataset.category || 'all';
+		selectCategory(tab.classList.contains('active') ? 'all' : category);
 	}));
 
 	document.querySelectorAll('[data-category-link]').forEach(link => link.addEventListener('click', event => {
@@ -720,7 +731,7 @@
 		if (!tab || event.ctrlKey || event.metaKey || event.shiftKey) return;
 		event.preventDefault();
 		if (search) search.value = '';
-		tab.click();
+		selectCategory(tab.dataset.category);
 		catalogHeader?.scrollIntoView({ behavior: canAnimate() ? 'smooth' : 'auto' });
 	}));
 
@@ -788,8 +799,10 @@
 
 	productFilterLinks.forEach(link => link.addEventListener('click', event => {
 		event.preventDefault();
-		if (!link.classList.contains('filter-tab')) catalogHeader?.scrollIntoView({ behavior: 'smooth' });
-		applyProductFilter(link.dataset.productFilter);
+		const isTab = link.classList.contains('filter-tab');
+		if (!isTab) catalogHeader?.scrollIntoView({ behavior: 'smooth' });
+		// Samme som for kategoriene: et nytt trykk på valgt Nyheter eller Tilbud fjerner filteret.
+		applyProductFilter(isTab && link.classList.contains('active') ? 'all' : link.dataset.productFilter);
 	}));
 
 	restoreUrlState();

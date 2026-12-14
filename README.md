@@ -34,7 +34,7 @@ Demoen kan bruke litt tid på å starte på kvelder og i helger.
 ## Funksjoner
 
 **For alle**
-- Se, søke i, filtrere og sortere varer
+- Se, søke i, filtrere og sortere varer, og fjerne et valgt filter med ×
 - Åpne handlekurven fra siden og endre antall uten å forlate varene
 - Bla i hele produktutvalget fra sidekurven med søk og kategorifilter, uten å forlate siden
 - Se total med frakt og hvor mye som gjenstår til gratis levering
