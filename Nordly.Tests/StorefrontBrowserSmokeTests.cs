@@ -108,6 +108,35 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Cross_On_Selected_Filter_Shows_All_Products_And_Keeps_The_Search()
+    {
+        await Page.GotoAsync(_baseUrl);
+        var allProducts = await Page.Locator("#collection .product-card").CountAsync();
+        var kitchen = Page.Locator("button[data-category='Kjøkken']");
+        var allTab = Page.Locator("button[data-category='all']");
+
+        await kitchen.ClickAsync();
+        await Expect(kitchen.Locator(".tab-clear")).ToBeVisibleAsync();
+        await Expect(allTab.Locator(".tab-clear")).ToHaveCountAsync(0);
+
+        await kitchen.Locator(".tab-clear").ClickAsync();
+        await Expect(allTab).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(kitchen.Locator(".tab-clear")).ToBeHiddenAsync();
+        await Expect(Page.Locator("#collection .product-card:visible")).ToHaveCountAsync(allProducts);
+        Assert.That(Page.Url, Does.Not.Contain("category="));
+
+        await Page.Locator("#product-search").FillAsync("Mori");
+        var sale = Page.Locator("button[data-product-filter='sale']");
+        await sale.ClickAsync();
+        await Expect(sale).ToHaveAttributeAsync("aria-pressed", "true");
+        await sale.ClickAsync();
+        await Expect(sale).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(allTab).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Page.Locator("#product-search")).ToHaveValueAsync("Mori");
+        await Expect(Page.Locator("#collection .product-card:visible")).ToHaveCountAsync(1);
+    }
+
+    [Test]
     public async Task Broken_Product_Image_Uses_Local_Fallback_And_Keeps_Alt_Text()
     {
         var product = StorefrontCatalog.Products.First();
