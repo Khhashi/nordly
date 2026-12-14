@@ -137,6 +137,33 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Cross_In_Search_And_Sort_Resets_The_Field()
+    {
+        await Page.GotoAsync(_baseUrl);
+        var allProducts = await Page.Locator("#collection .product-card").CountAsync();
+        var search = Page.Locator("#product-search");
+        var clearSearch = Page.Locator("#catalog-search .field-clear");
+        var sort = Page.Locator("#product-sort");
+        var clearSort = Page.Locator(".catalog-sort-wrap .field-clear");
+
+        await Expect(clearSearch).ToBeHiddenAsync();
+        await Expect(clearSort).ToBeHiddenAsync();
+
+        await search.FillAsync("Mori");
+        await Expect(Page.Locator("#collection .product-card:visible")).ToHaveCountAsync(1);
+        await clearSearch.ClickAsync();
+        await Expect(search).ToHaveValueAsync("");
+        await Expect(search).ToBeFocusedAsync();
+        await Expect(Page.Locator("#collection .product-card:visible")).ToHaveCountAsync(allProducts);
+
+        await sort.SelectOptionAsync("price-ascending");
+        await Expect(clearSort).ToBeVisibleAsync();
+        await clearSort.ClickAsync();
+        await Expect(sort).ToHaveValueAsync("default");
+        await Expect(clearSort).ToBeHiddenAsync();
+    }
+
+    [Test]
     public async Task Broken_Product_Image_Uses_Local_Fallback_And_Keeps_Alt_Text()
     {
         var product = StorefrontCatalog.Products.First();
