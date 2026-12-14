@@ -201,6 +201,22 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Login_Card_Is_Centered_In_The_Green_Field()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.GotoAsync($"{_baseUrl}/Account/Login");
+
+        var copy = await Page.Locator(".info-hero-copy").BoundingBoxAsync();
+        var card = await Page.Locator(".login-card").BoundingBoxAsync();
+        Assert.That(copy, Is.Not.Null);
+        Assert.That(card, Is.Not.Null);
+
+        var copyCenter = copy!.X + copy.Width / 2;
+        var cardCenter = card!.X + card.Width / 2;
+        Assert.That(cardCenter, Is.EqualTo(copyCenter).Within(2));
+    }
+
+    [Test]
     public async Task Adding_Product_Updates_Cart_And_Persists_Across_Pages()
     {
         await Page.GotoAsync(_baseUrl);

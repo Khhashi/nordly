@@ -44,7 +44,7 @@ Demoen kan bruke litt tid på å starte på kvelder og i helger.
 - Melde seg på og av nyhetsbrevet
 
 **Med innlogging**
-- Logge inn med engangskode på e-post, uten passord
+- Logge inn med engangskode på e-post, uten passord ([se innloggingen](docs/screenshots/readme/login.jpg))
 - Se egne ordre med bilder, status og sum
 
 ## Teknologi
