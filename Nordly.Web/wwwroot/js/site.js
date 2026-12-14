@@ -601,17 +601,20 @@
 	const validFilters = new Set(['all', 'new', 'sale']);
 	const categoryFromUrl = value => validCategories.has(value) ? value : 'all';
 	const filterFromUrl = value => validFilters.has(value) ? value : 'all';
+	const validSorts = new Set(['default', 'price-ascending', 'price-descending']);
+	const sortFromUrl = value => validSorts.has(value) ? value : 'default';
 
 	const readUrlState = () => {
 		const params = new URLSearchParams(window.location.search);
 		let category = categoryFromUrl(params.get('category'));
 		let filter = filterFromUrl(params.get('filter'));
 		const term = params.get('q') || '';
+		const sort = sortFromUrl(params.get('sort'));
 		if (!params.has('filter') && !params.has('category') && !params.has('q')) {
 			if (window.location.hash === '#new-arrivals') filter = 'new';
 			if (window.location.hash === '#offers') filter = 'sale';
 		}
-		return { category, filter, term };
+		return { category, filter, term, sort };
 	};
 
 	const updateUrl = (method = 'pushState') => {
@@ -623,6 +626,8 @@
 		const term = (search?.value || '').trim();
 		if (term) url.searchParams.set('q', term);
 		else url.searchParams.delete('q');
+		if (sortSelect?.value && sortSelect.value !== 'default') url.searchParams.set('sort', sortSelect.value);
+		else url.searchParams.delete('sort');
 		if (url.href !== window.location.href) window.history[method]({}, '', url);
 	};
 
@@ -645,6 +650,7 @@
 		selectedCategory = state.category;
 		selectedFilter = selectedCategory === 'all' ? state.filter : 'all';
 		if (search) search.value = state.term;
+		if (sortSelect) sortSelect.value = state.sort;
 		syncCategoryButtons();
 		closeSuggestions();
 		updateProducts();
@@ -860,7 +866,10 @@
 		catalogHeader?.scrollIntoView({ behavior: 'smooth' });
 		search.focus({ preventScroll: true });
 	});
-	sortSelect?.addEventListener('change', updateProducts);
+	sortSelect?.addEventListener('change', () => {
+		updateProducts();
+		updateUrl();
+	});
 
 	const applyProductFilter = filter => {
 		selectedFilter = filter || 'all';
