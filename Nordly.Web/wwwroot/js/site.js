@@ -43,10 +43,13 @@
 	}
 
 	// Siste siffer logger inn, så kunden slipper å trykke på knappen. Knappen låses så koden ikke sendes to ganger.
-	const codeForm = document.querySelector('[data-code-form]');
-	codeForm?.addEventListener('submit', () => { codeForm.querySelector('button').disabled = true; });
-	codeForm?.querySelector('.code-input').addEventListener('input', event => {
-		if (/^[0-9]{6}$/.test(event.target.value) && !codeForm.querySelector('button').disabled) codeForm.requestSubmit();
+	// Lytter på hele siden, fordi kodeskjemaet også kan komme inn i innloggingspanelet etter at siden er lastet.
+	document.addEventListener('submit', event => {
+		if (event.target.matches?.('[data-code-form]')) event.target.querySelector('button').disabled = true;
+	});
+	document.addEventListener('input', event => {
+		const input = event.target.closest?.('[data-code-form] .code-input');
+		if (input && /^[0-9]{6}$/.test(input.value) && !input.form.querySelector('button').disabled) input.form.requestSubmit();
 	});
 
 	const copyButton = document.querySelector('[data-copy]');
@@ -318,27 +321,85 @@
 			window.location.assign(href);
 		}
 	};
-	const closeDrawer = () => {
-		if (!cartDrawer.open) return;
+	const closeDrawer = (drawer = cartDrawer) => {
+		if (!drawer?.open) return;
 		if (!canAnimate()) {
-			cartDrawer.close();
+			drawer.close();
 			return;
 		}
-		cartDrawer.classList.add('is-closing');
+		drawer.classList.add('is-closing');
 		window.setTimeout(() => {
-			cartDrawer.classList.remove('is-closing');
-			cartDrawer.close();
+			drawer.classList.remove('is-closing');
+			drawer.close();
 		}, 240);
 	};
 	document.addEventListener('click', event => {
-		if (event.target === cartDrawer || event.target.closest('[data-close-drawer]')) {
-			closeDrawer();
+		// Trykk på bakgrunnen eller krysset lukker panelet det gjelder, handlekurv eller innlogging.
+		const drawer = event.target.matches?.('.cart-drawer, .login-drawer') ? event.target : event.target.closest('[data-close-drawer]')?.closest('dialog');
+		if (drawer) {
+			closeDrawer(drawer);
 			return;
 		}
 		const link = event.target.closest('a[href="/Cart"]');
 		if (!link || !cartDrawer?.showModal || isCartPage() || event.ctrlKey || event.metaKey || event.shiftKey) return;
 		event.preventDefault();
 		openDrawer(link.href);
+	});
+
+	// Innloggingen glir inn fra siden, så kunden blir værende der hen var. /Account/Login virker fortsatt alene.
+	const loginDrawer = document.querySelector('.login-drawer');
+	const loginBody = loginDrawer?.querySelector('[data-login-body]');
+	const isLoginUrl = url => url.origin === window.location.origin && url.pathname.toLowerCase() === '/account/login';
+	const fillLogin = page => {
+		const copy = page.querySelector('main .info-hero-copy');
+		const card = copy?.querySelector('.login-card');
+		if (!card) throw new Error('Login could not be loaded');
+		loginDrawer.querySelector('h2').textContent = copy.querySelector('h1')?.textContent.trim() || 'Logg inn';
+		loginBody.replaceChildren(...[copy.querySelector('.info-lead'), card].filter(Boolean));
+		loginBody.removeAttribute('aria-busy');
+		loginBody.querySelector('[autofocus], input:not([type="hidden"])')?.focus({ preventScroll: true });
+		loginBody.scrollIntoView({ block: 'nearest' });
+	};
+	// Innloggingen har en grense for antall forespørsler, så e-poststeget hentes bare én gang og gjenbrukes.
+	const loadLogin = async (url, options) => {
+		loginBody.setAttribute('aria-busy', 'true');
+		const response = await fetch(url, options);
+		if (response.redirected && !isLoginUrl(new URL(response.url))) {
+			window.location.assign(response.url);
+			return;
+		}
+		if (!response.ok) throw new Error('Login could not be loaded');
+		fillLogin(new DOMParser().parseFromString(await response.text(), 'text/html'));
+	};
+	document.addEventListener('click', async event => {
+		const link = event.target.closest('a[href]');
+		if (!link || !loginDrawer?.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+		const url = new URL(link.href, window.location.href);
+		if (!isLoginUrl(url) || document.querySelector('main .login-card')) return;
+		event.preventDefault();
+		const fromMenu = !link.closest('.login-drawer');
+		if (fromMenu && !url.searchParams.has('returnUrl')) url.searchParams.set('returnUrl', window.location.pathname + window.location.search);
+		if (!loginDrawer.open) loginDrawer.showModal();
+		if (fromMenu && loginBody.querySelector('form[action*="SendCode"] input[type="email"]')) {
+			loginBody.querySelector('input[type="email"]').focus();
+			return;
+		}
+		try {
+			await loadLogin(url);
+		} catch {
+			window.location.assign(url);
+		}
+	});
+	document.addEventListener('submit', async event => {
+		const form = event.target;
+		if (!form.closest?.('.login-drawer')) return;
+		event.preventDefault();
+		form.querySelector('button')?.setAttribute('disabled', '');
+		try {
+			await loadLogin(form.action, { method: 'POST', body: new FormData(form) });
+		} catch {
+			form.submit();
+		}
 	});
 
 	const updateCartCatalog = root => {
@@ -555,6 +616,11 @@
 	const setPressed = (button, selected) => {
 		button.classList.toggle('active', selected);
 		button.setAttribute('aria-pressed', String(selected));
+		// Alle har ikke kryss. De andre forteller at et nytt trykk fjerner filteret.
+		if (button.querySelector('.tab-clear')) {
+			if (selected) button.title = `Fjern filteret ${button.textContent.replace('×', '').trim()}`;
+			else button.removeAttribute('title');
+		}
 	};
 	const syncCategoryButtons = () => {
 		tabs.forEach(tab => setPressed(tab, selectedFilter === 'all' && tab.dataset.category === selectedCategory));
@@ -706,13 +772,19 @@
 		if (before) animateCards(before);
 	};
 
-	tabs.forEach(tab => tab.addEventListener('click', () => {
+	const selectCategory = category => {
 		selectedFilter = 'all';
-		selectedCategory = tab.dataset.category || 'all';
+		selectedCategory = category || 'all';
 		syncCategoryButtons();
 		updateProducts();
 		closeSuggestions();
 		updateUrl();
+	};
+
+	// Trykk på en valgt kategori (krysset) går tilbake til Alle, så kunden slipper å lete etter Alle-knappen.
+	tabs.forEach(tab => tab.addEventListener('click', () => {
+		const category = tab.dataset.category || 'all';
+		selectCategory(tab.classList.contains('active') ? 'all' : category);
 	}));
 
 	document.querySelectorAll('[data-category-link]').forEach(link => link.addEventListener('click', event => {
@@ -720,7 +792,7 @@
 		if (!tab || event.ctrlKey || event.metaKey || event.shiftKey) return;
 		event.preventDefault();
 		if (search) search.value = '';
-		tab.click();
+		selectCategory(tab.dataset.category);
 		catalogHeader?.scrollIntoView({ behavior: canAnimate() ? 'smooth' : 'auto' });
 	}));
 
@@ -788,8 +860,10 @@
 
 	productFilterLinks.forEach(link => link.addEventListener('click', event => {
 		event.preventDefault();
-		if (!link.classList.contains('filter-tab')) catalogHeader?.scrollIntoView({ behavior: 'smooth' });
-		applyProductFilter(link.dataset.productFilter);
+		const isTab = link.classList.contains('filter-tab');
+		if (!isTab) catalogHeader?.scrollIntoView({ behavior: 'smooth' });
+		// Samme som for kategoriene: et nytt trykk på valgt Nyheter eller Tilbud fjerner filteret.
+		applyProductFilter(isTab && link.classList.contains('active') ? 'all' : link.dataset.productFilter);
 	}));
 
 	restoreUrlState();

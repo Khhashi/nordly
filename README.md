@@ -34,7 +34,7 @@ Demoen kan bruke litt tid på å starte, særlig om kvelden og i helgene.
 ## Dette kan du gjøre
 
 **Uten innlogging**
-- Se, søke etter, filtrere og sortere varer.
+- Se, søke etter, filtrere og sortere varer. Trykk på × for å fjerne et valgt filter.
 - Åpne handlekurven fra siden og endre antall.
 - Søke og filtrere hele vareutvalget i handlekurven.
 - Se pris, frakt og hvor mye som mangler for å få fri frakt.
@@ -45,6 +45,7 @@ Demoen kan bruke litt tid på å starte, særlig om kvelden og i helgene.
 
 **Med innlogging**
 - Logge inn med en engangskode på e-post. Du trenger ikke passord.
+- Logge inn i et panel fra siden, uten å forlate varene ([se panelet](docs/screenshots/readme/login-panel.jpg)). Uten JavaScript brukes [innloggingssiden](docs/screenshots/readme/login.jpg).
 - Se dine egne ordre, med bilder, status og totalpris.
 
 ## Teknologi

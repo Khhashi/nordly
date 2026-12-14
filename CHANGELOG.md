@@ -4,6 +4,14 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Lagt til
+- «Logg inn» åpner et panel fra siden, som handlekurven. Du logger inn uten å forlate siden, og blir værende der etterpå
+- Lite kryss på valgt kategori, Nyheter og Tilbud. Trykk på det for å se alle varer igjen, uten å miste søket
+
+### Endret
+- Innloggingspanelet har fått varebilder, en oversikt over hva du får med konto og «Fortsett å handle» nederst, i samme stil som handlekurven
+- Innloggingen står midt i det grønne feltet, både på PC og mobil
+
 ## [1.2.0] - 2026-12-10
 
 ### Endret

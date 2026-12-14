@@ -108,6 +108,35 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Cross_On_Selected_Filter_Shows_All_Products_And_Keeps_The_Search()
+    {
+        await Page.GotoAsync(_baseUrl);
+        var allProducts = await Page.Locator("#collection .product-card").CountAsync();
+        var kitchen = Page.Locator("button[data-category='Kjøkken']");
+        var allTab = Page.Locator("button[data-category='all']");
+
+        await kitchen.ClickAsync();
+        await Expect(kitchen.Locator(".tab-clear")).ToBeVisibleAsync();
+        await Expect(allTab.Locator(".tab-clear")).ToHaveCountAsync(0);
+
+        await kitchen.Locator(".tab-clear").ClickAsync();
+        await Expect(allTab).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(kitchen.Locator(".tab-clear")).ToBeHiddenAsync();
+        await Expect(Page.Locator("#collection .product-card:visible")).ToHaveCountAsync(allProducts);
+        Assert.That(Page.Url, Does.Not.Contain("category="));
+
+        await Page.Locator("#product-search").FillAsync("Mori");
+        var sale = Page.Locator("button[data-product-filter='sale']");
+        await sale.ClickAsync();
+        await Expect(sale).ToHaveAttributeAsync("aria-pressed", "true");
+        await sale.ClickAsync();
+        await Expect(sale).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(allTab).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Page.Locator("#product-search")).ToHaveValueAsync("Mori");
+        await Expect(Page.Locator("#collection .product-card:visible")).ToHaveCountAsync(1);
+    }
+
+    [Test]
     public async Task Broken_Product_Image_Uses_Local_Fallback_And_Keeps_Alt_Text()
     {
         var product = StorefrontCatalog.Products.First();
@@ -169,6 +198,59 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
         await Expect(Page.Locator(".login-card [role=alert]")).ToContainTextAsync("midlertidig utilgjengelig");
         await Expect(Page.Locator("#Email")).ToHaveValueAsync("test@example.com");
         await Expect(Page.Locator("[data-code-form]")).ToHaveCountAsync(0);
+    }
+
+    [Test]
+    public async Task Login_Card_Is_Centered_In_The_Green_Field()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.GotoAsync($"{_baseUrl}/Account/Login");
+
+        var copy = await Page.Locator(".info-hero-copy").BoundingBoxAsync();
+        var card = await Page.Locator(".login-card").BoundingBoxAsync();
+        Assert.That(copy, Is.Not.Null);
+        Assert.That(card, Is.Not.Null);
+
+        var copyCenter = copy!.X + copy.Width / 2;
+        var cardCenter = card!.X + card.Width / 2;
+        Assert.That(cardCenter, Is.EqualTo(copyCenter).Within(2));
+    }
+
+    [Test]
+    public async Task Login_Opens_In_A_Side_Panel_Without_Leaving_The_Page()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.GotoAsync(_baseUrl);
+        await Page.Locator(".nav-links a", new() { HasText = "Logg inn" }).ClickAsync();
+
+        var drawer = Page.Locator(".login-drawer");
+        await Expect(drawer).ToBeVisibleAsync();
+        await Expect(drawer.Locator("#Email")).ToBeFocusedAsync();
+        Assert.That(new Uri(Page.Url).AbsolutePath, Is.EqualTo("/"));
+
+        await drawer.Locator("#Email").FillAsync("test@example.com");
+        await drawer.GetByRole(AriaRole.Button, new() { Name = "Send kode" }).ClickAsync();
+        await Expect(drawer.Locator("[role=alert]")).ToContainTextAsync("midlertidig utilgjengelig");
+        Assert.That(new Uri(Page.Url).AbsolutePath, Is.EqualTo("/"));
+
+        await drawer.GetByRole(AriaRole.Button, new() { Name = "Lukk innloggingen" }).ClickAsync();
+        await Expect(drawer).ToBeHiddenAsync();
+    }
+
+    [Test]
+    public async Task Login_Panel_Shows_What_An_Account_Gives_And_Lets_You_Keep_Shopping()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.GotoAsync(_baseUrl);
+        await Page.Locator(".nav-links a", new() { HasText = "Logg inn" }).ClickAsync();
+
+        var drawer = Page.Locator(".login-drawer");
+        await Expect(drawer.Locator("#Email")).ToBeVisibleAsync();
+        await Expect(drawer.Locator(".login-perks li")).ToHaveCountAsync(3);
+
+        await drawer.GetByRole(AriaRole.Button, new() { Name = "Fortsett å handle" }).ClickAsync();
+        await Expect(drawer).ToBeHiddenAsync();
+        Assert.That(new Uri(Page.Url).AbsolutePath, Is.EqualTo("/"));
     }
 
     [Test]
