@@ -1,15 +1,20 @@
 /* Handlekurven, kurvpanelet fra siden og kurvlinjen nederst */
 
 .store-heading { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; margin-bottom: 2rem; }
-.cart-drawer { background: var(--mist-light); border: 0; border-radius: var(--radius-photo); box-shadow: 0 24px 80px rgb(29 37 32 / 0.3); color: inherit; height: calc(100dvh - 1.5rem); inset: 0.75rem 0.75rem 0.75rem auto; margin: 0; max-height: none; max-width: none; overflow: hidden; padding: 0; width: min(29rem, calc(100vw - 1.5rem)); }
-.cart-drawer[open] { display: flex; flex-direction: column; }
-.cart-drawer::backdrop { background: rgb(29 37 32 / 0.4); }
+.cart-drawer, .login-drawer { background: var(--mist-light); border: 0; border-radius: var(--radius-photo); box-shadow: 0 24px 80px rgb(29 37 32 / 0.3); color: inherit; height: calc(100dvh - 1.5rem); inset: 0.75rem 0.75rem 0.75rem auto; margin: 0; max-height: none; max-width: none; overflow: hidden; padding: 0; width: min(29rem, calc(100vw - 1.5rem)); }
+.cart-drawer[open], .login-drawer[open] { display: flex; flex-direction: column; }
+.cart-drawer::backdrop, .login-drawer::backdrop { background: rgb(29 37 32 / 0.4); }
 .cart-drawer-head { align-items: center; display: flex; justify-content: space-between; padding: 1rem 0.75rem 0.75rem 1.5rem; }
 .cart-drawer-head h2 { font-size: 1.6rem; }
 .cart-drawer-head button { background: transparent; border: 0; border-radius: 50%; font-size: 1.75rem; height: 2.75rem; line-height: 1; padding: 0; width: 2.75rem; }
 .cart-drawer-head button:hover { background: var(--mist); }
 .cart-drawer-body { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 0.75rem; }
 .cart-drawer-body[aria-busy="true"] > * { opacity: 0.5; }
+/* Innloggingen i panelet bruker samme kort og skjema som /Account/Login */
+.login-drawer-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.5rem 1.5rem; }
+.login-drawer-body[aria-busy="true"] > * { opacity: 0.5; }
+.login-drawer-body .info-lead { font-size: 1.05rem; margin-top: 0; }
+.login-drawer-body .login-card { margin-top: 1.25rem; max-width: none; }
 .cart-drawer .free-shipping-progress { margin-bottom: 0.75rem; padding: 1rem; }
 .cart-drawer .free-shipping-labels { display: none; }
 .cart-drawer .cart-layout { align-content: space-between; align-items: stretch; flex: 1; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
@@ -36,7 +41,7 @@
 .cart-drawer .summary-total { margin: 0.25rem 0 0.75rem; padding-top: 0.6rem; }
 .cart-drawer .empty-cart { align-content: end; flex: 1; margin-bottom: 0.75rem; padding: 1.75rem; }
 .cart-drawer .empty-cart img { height: 62%; inset: 0 0 auto; width: 100%; }
-body:has(.cart-drawer[open]) { overflow: hidden; }
+body:has(.cart-drawer[open], .login-drawer[open]) { overflow: hidden; }
 
 main:has(.cart-layout) { background: var(--mist-light); }
 .free-shipping-progress { background: var(--white); border-radius: var(--radius-photo); margin-bottom: 1rem; padding: 1.25rem 1.5rem; }
