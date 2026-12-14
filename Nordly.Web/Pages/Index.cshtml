@@ -72,11 +72,11 @@
 	</div>
 	<div class="category-tabs" role="group" aria-label="Filtrer produkter etter kategori">
 		<button class="category-tab active" type="button" data-category="all" aria-pressed="true">Alle</button>
-		<button class="filter-tab" type="button" data-product-filter="new" aria-pressed="false">Nyheter</button>
-		<button class="filter-tab" type="button" data-product-filter="sale" aria-pressed="false">Tilbud</button>
+		<button class="filter-tab" type="button" data-product-filter="new" aria-pressed="false">Nyheter<span class="tab-clear" aria-hidden="true">×</span></button>
+		<button class="filter-tab" type="button" data-product-filter="sale" aria-pressed="false">Tilbud<span class="tab-clear" aria-hidden="true">×</span></button>
 		@foreach (var category in categories)
 		{
-			<button class="category-tab" type="button" data-category="@category.Name" aria-pressed="false">@category.Name</button>
+			<button class="category-tab" type="button" data-category="@category.Name" aria-pressed="false">@category.Name<span class="tab-clear" aria-hidden="true">×</span></button>
 		}
 	</div>
 
