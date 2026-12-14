@@ -24,6 +24,8 @@ button.text-link { background: none; border: 0; padding: 0; }
 .info-hero.is-centered .info-hero-actions { justify-content: center; }
 .info-hero.is-centered .login-card { margin-inline: auto; text-align: left; }
 .info-hero.is-centered .login-alternatives { justify-content: center; }
+/* Smalere bilde på brede skjermer, så skjemaet kommer nærmere midten av siden */
+@media (min-width: 801px) { .info-hero.is-centered { grid-template-columns: 2fr 1fr; } .info-hero.is-centered img { width: 33.333%; } }
 
 .login-card { background: var(--white); border-radius: var(--radius-photo); margin-top: 2rem; max-width: 29rem; padding: clamp(1.25rem, 3vw, 2rem); }
 .login-card .alert { margin: 0 0 1.25rem; }

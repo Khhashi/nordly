@@ -8,7 +8,7 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 - Lite kryss på valgt kategori, Nyheter og Tilbud. Trykk på det for å se alle varer igjen, uten å miste søket
 
 ### Endret
-- Innloggingen står midt i det grønne feltet, både på PC og mobil
+- Innloggingen står midt i det grønne feltet, både på PC og mobil. På brede skjermer er bildet smalere, så skjemaet kommer nærmere midten av siden
 
 ## [1.2.0] - 2026-12-10
 
