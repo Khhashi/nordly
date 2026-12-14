@@ -4,6 +4,9 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Endret
+- Innloggingen står midt i det grønne feltet, både på PC og mobil
+
 ## [1.2.0] - 2026-12-10
 
 ### Endret

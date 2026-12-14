@@ -18,6 +18,13 @@
 .info-hero-actions .primary-btn:hover { background: var(--mist-light); }
 button.text-link { background: none; border: 0; padding: 0; }
 
+/* Innloggingen står midt i det grønne feltet, så skjemaet er det første øyet treffer */
+.info-hero.is-centered .info-hero-copy { justify-self: center; text-align: center; width: min(100%, 35rem); }
+.info-hero.is-centered .info-lead { margin-inline: auto; }
+.info-hero.is-centered .info-hero-actions { justify-content: center; }
+.info-hero.is-centered .login-card { margin-inline: auto; text-align: left; }
+.info-hero.is-centered .login-alternatives { justify-content: center; }
+
 .login-card { background: var(--white); border-radius: var(--radius-photo); margin-top: 2rem; max-width: 29rem; padding: clamp(1.25rem, 3vw, 2rem); }
 .login-card .alert { margin: 0 0 1.25rem; }
 .account-auth-form { display: grid; gap: 0.5rem; }
