@@ -19,13 +19,13 @@ Dette er bare en demo. Ingen varer selges eller sendes. Ikke bruk ekte person- e
 
 ## Se butikken
 
-Forhåndsvisningen på nett viser en kort video. Klikk på den for å åpne hele videoen. Mobilbildet åpner butikken i nettleseren.
+Forhåndsvisningen på nett viser en kort video. Klikk på den for å åpne hele videoen. Klikk på mobilbildet for å åpne mobilvideoen.
 
 <table>
   <tr><th width="50%">Nett</th><th width="50%">Mobil</th></tr>
   <tr>
     <td align="center"><a href="https://github.com/Khhashi/Nordly/raw/refs/heads/main/docs/screenshots/readme/nett-omvisning.mp4"><img src="docs/screenshots/readme/nett-omvisning-preview.gif" alt="Nordly vist på en stor skjerm" width="100%" /></a></td>
-    <td align="center"><a href="https://ordermanager-8ym2.onrender.com"><img src="docs/screenshots/readme/mobil-omvisning.gif" alt="Nordly vist på mobil" width="240" /></a></td>
+    <td align="center"><a href="https://github.com/Khhashi/Nordly/raw/refs/heads/main/docs/screenshots/readme/mobil-omvisning.mp4"><img src="docs/screenshots/readme/mobil-omvisning.gif" alt="Nordly vist på mobil" width="240" /></a></td>
   </tr>
 </table>
 
