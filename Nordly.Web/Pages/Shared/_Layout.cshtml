@@ -69,7 +69,27 @@
     {
         <dialog class="login-drawer" aria-labelledby="login-drawer-title">
             <div class="cart-drawer-head"><h2 id="login-drawer-title">Logg inn</h2><button type="button" data-close-drawer aria-label="Lukk innloggingen">×</button></div>
-            <div class="login-drawer-body" data-login-body></div>
+            <div class="login-drawer-body">
+                <div class="login-drawer-scene" aria-hidden="true">
+                    <img src="~/images/products/alba-ceramic-mug.jpg" alt="" loading="lazy" />
+                    <img src="~/images/products/wool-throw.jpg" alt="" loading="lazy" />
+                    <img src="~/images/products/linen-cushion.jpg" alt="" loading="lazy" />
+                </div>
+                <div data-login-body></div>
+                <section class="login-perks" aria-labelledby="login-perks-title">
+                    <span class="cart-addons-eyebrow">Med konto</span>
+                    <h3 id="login-perks-title">Dette får du</h3>
+                    <ul>
+                        <li>Alle ordrene dine samlet på ett sted, med bilder</li>
+                        <li>Ingen passord å huske, bare en kode på e-post</li>
+                        <li>Du blir på siden du var på, og kurven blir med</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="login-drawer-foot">
+                <p>Du trenger ikke konto for å handle.</p>
+                <button class="primary-btn" type="button" data-close-drawer>Fortsett å handle</button>
+            </div>
         </dialog>
     }
 
