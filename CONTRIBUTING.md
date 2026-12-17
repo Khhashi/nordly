@@ -12,7 +12,7 @@ Takk for at du vil bidra. Slik kommer du i gang.
    cd Nordly
    ```
 
-3. Følg [veiledningen for å kjøre appen lokalt](README.md#kjør-nordly-på-din-maskin).
+3. Følg [veiledningen for å kjøre appen lokalt](docs/DEVELOPMENT.md).
 
 ## Slik jobber du
 
