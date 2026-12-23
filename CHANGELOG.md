@@ -4,6 +4,10 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Endret
+
+- Demostripen øverst er byttet med et lite «Demo»-merke ved logoen, og handlekurven minner om testkortet.
+
 ### Lagt til
 - Lite × inne i søkefeltene og nedtrekkslistene i butikken og handlekurven. Det tømmer søket eller setter valget tilbake til start
 - «Logg inn» åpner et panel fra siden, som handlekurven. Du logger inn uten å forlate siden, og blir værende der etterpå
