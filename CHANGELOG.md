@@ -10,6 +10,7 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 - Lite kryss på valgt kategori, Nyheter og Tilbud. Trykk på det for å se alle varer igjen, uten å miste søket
 
 ### Endret
+- Demostripen øverst er byttet med et lite «Demo»-merke ved logoen, og handlekurven minner om testkortet og ber deg ikke oppgi ekte personopplysninger.
 - Innloggingspanelet har fått varebilder, en oversikt over hva du får med konto og «Fortsett å handle» nederst, i samme stil som handlekurven
 - Innloggingen står midt i det grønne feltet, både på PC og mobil
 

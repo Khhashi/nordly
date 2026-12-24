@@ -22,7 +22,6 @@
     <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
 </head>
 <body>
-    <div class="announcement-bar" role="note">Dette er en demo. Ingen ekte salg eller levering. Varer og priser er eksempler. Ikke oppgi reelle person- eller kortopplysninger.</div>
     @{
         var cart = Nordly.Web.Cart.Load(Context.Session);
         var cartCount = cart.Count;
@@ -30,7 +29,11 @@
         var showCartBar = currentPage is not ("/Cart" or "/Checkout/Success");
     }
     <header class="topbar">
-        <a class="brand" asp-page="/Index">Nordly</a>
+        <div class="brand-group">
+            <a class="brand" asp-page="/Index">Nordly</a>
+            @* Butikken er en demo. Merket forklarer det uten å ta plass fra siden. *@
+            <a class="demo-tag" asp-page="/Info/Delivery" aria-label="Demobutikk: ingen ekte salg eller levering. Les mer.">Demo</a>
+        </div>
         <nav class="nav-links" aria-label="Hovedmeny" id="main-navigation">
             <a class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "active" : "")" asp-page="/Index">Butikk</a>
             <a href="/#new-arrivals" data-product-filter="new">Nyheter</a>
