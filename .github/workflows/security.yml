@@ -1,0 +1,72 @@
+# Leter etter hemmeligheter (Gitleaks) og usikker kode (Semgrep).
+# Versjonene er låst og må oppdateres for hånd. Dependabot ser dem ikke.
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    name: Hemmeligheter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # hele historikken, ikke bare siste commit
+          persist-credentials: false
+
+      - name: Installer Gitleaks
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  gitleaks.tar.gz" | sha256sum -c
+          tar xzf gitleaks.tar.gz gitleaks
+
+      - name: Let etter hemmeligheter
+        run: '"$RUNNER_TEMP/gitleaks" git . --log-opts=HEAD --redact --verbose --no-banner'
+
+  semgrep:
+    name: Usikker kode
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Installer Semgrep og reglene
+        env:
+          VERSION: 1.190.0
+          RULES: bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3
+        run: |
+          python3 -m venv "$RUNNER_TEMP/semgrep"
+          "$RUNNER_TEMP/semgrep/bin/pip" install --quiet "semgrep==$VERSION"
+          git init --quiet "$RUNNER_TEMP/rules"
+          cd "$RUNNER_TEMP/rules"
+          git fetch --quiet --depth 1 https://github.com/semgrep/semgrep-rules "$RULES"
+          git checkout --quiet FETCH_HEAD
+
+      # HEAD^1 er main før endringen. Bare funn som pull requesten legger til, stopper den.
+      - name: Se etter nye funn
+        run: |
+          "$RUNNER_TEMP/semgrep/bin/semgrep" scan --error --metrics=off --disable-version-check \
+            --severity WARNING --severity ERROR \
+            --baseline-commit "$(git rev-parse HEAD^1)" \
+            --config "$RUNNER_TEMP/rules/csharp" \
+            --config "$RUNNER_TEMP/rules/javascript" \
+            --config "$RUNNER_TEMP/rules/dockerfile"
