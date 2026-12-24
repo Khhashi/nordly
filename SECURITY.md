@@ -38,6 +38,8 @@ Fortell hva som kan skje, hvordan feilen kan gjenskapes, og gjerne hvordan den k
 ### Pakker og bygging
 - CI stopper hvis NuGet finner kjente pakker med høy eller kritisk risiko.
 - CodeQL leter etter sikkerhetsfeil ved hver pull request og hver uke.
+- Gitleaks leter etter hemmeligheter i hele historikken til `main` og i hver pull request.
+- Semgrep stopper pull requests som legger til kjente usikre mønstre.
 - Dependabot foreslår pakkeoppdateringer hver uke.
 - GitHub Actions bruker faste versjoner.
 
