@@ -54,7 +54,7 @@ Begge verdiene kan peke på `nordly_test`. PostgreSQL-testene bruker egne skjema
 
 ## GitHub Actions
 
-`.github/workflows/ci.yml` kjører på hver pull request og på `main`. Den kjører NUnit- og nettlesertestene med PostgreSQL 17 og Chromium, sjekker NuGet-pakker og bygger Docker-imaget. Bygget stopper hvis en pakke har en kjent sårbarhet med høy eller kritisk risiko.
+`.github/workflows/ci.yml` kjører på hver pull request og på `main`. Den kjører NUnit- og nettlesertestene med PostgreSQL 17 og Chromium, sjekker NuGet-pakker, leter etter nøkler i git-historikken med Gitleaks og bygger Docker-imaget. Bygget stopper hvis en pakke har en kjent sårbarhet med høy eller kritisk risiko.
 
 `.github/workflows/codeql.yml` ser etter sikkerhetsfeil i C#, JavaScript og workflowene. Dependabot foreslår oppdateringer av NuGet-pakker hver uke og av GitHub Actions hver måned.
 

@@ -28,15 +28,17 @@ Fortell hva som kan skje, hvordan feilen kan gjenskapes, og gjerne hvordan den k
 - Kontoer, ordre og nyhetsbrevdata slettes når de er eldre enn 30 dager.
 - Handlekurven utløper etter to timer uten aktivitet.
 - Nyhetsbrev krever samtykke. Avmeldingslenken er beskyttet.
+- Fra én IP-adresse kan det gjøres høyst 5 påmeldinger til nyhetsbrevet på 15 minutter.
 
 ### Nettleser og nettverk
 - `Content-Security-Policy` tillater bare Nordlys egne skript. Andre nettsteder kan ikke vise butikken i en ramme.
 - Appen bruker også `X-Content-Type-Options: nosniff`, `Referrer-Policy` og `Strict-Transport-Security`.
 - Skjemaene er beskyttet mot falske forespørsler (CSRF).
-- JavaScript kan ikke lese sesjons-cookien.
+- JavaScript kan ikke lese sesjons-cookien. Cookiene sendes bare med HTTPS når siden brukes med HTTPS.
 
 ### Pakker og bygging
 - CI stopper hvis NuGet finner kjente pakker med høy eller kritisk risiko.
+- Gitleaks leter etter nøkler i hele git-historikken på hver pull request.
 - CodeQL leter etter sikkerhetsfeil ved hver pull request og hver uke.
 - Gitleaks leter etter hemmeligheter i hele historikken til `main` og i hver pull request.
 - Semgrep stopper pull requests som legger til kjente usikre mønstre.

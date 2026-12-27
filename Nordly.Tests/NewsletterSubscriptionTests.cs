@@ -50,6 +50,28 @@ public class NewsletterSubscriptionTests
     }
 
     [Test]
+    public async Task Many_Subscriptions_From_One_Address_Stop_Sending_Email()
+    {
+        await using var db = CreateDatabase();
+        var welcomeSender = new RecordingWelcomeEmailSender();
+        using var limiter = new NewsletterSignupLimiter();
+
+        for (var index = 0; index < NewsletterSignupLimiter.PermitLimit; index++)
+            await CreateModel(db, welcomeSender, out _, limiter)
+                .OnPostSubscribeNewsletter($"customer{index}@example.com", consent: true);
+        await CreateModel(db, welcomeSender, out var stopped, limiter)
+            .OnPostSubscribeNewsletter("victim@example.com", consent: true);
+
+        Assert.That(welcomeSender.SentEmails, Has.Count.EqualTo(NewsletterSignupLimiter.PermitLimit));
+        Assert.That(welcomeSender.SentEmails, Does.Not.Contain("victim@example.com"));
+        Assert.That(stopped["NewsletterError"], Does.StartWith("For mange påmeldinger"));
+
+        await CreateModel(db, welcomeSender, out _, limiter, "192.0.2.2")
+            .OnPostSubscribeNewsletter("other@example.com", consent: true);
+        Assert.That(welcomeSender.SentEmails, Does.Contain("other@example.com"));
+    }
+
+    [Test]
     public async Task Subscription_Without_Consent_Is_Rejected()
     {
         await using var db = CreateDatabase();
@@ -182,14 +204,20 @@ public class NewsletterSubscriptionTests
         return new OrderDbContext(options);
     }
 
-    private static IndexModel CreateModel(OrderDbContext db, RecordingWelcomeEmailSender welcomeSender, out TempDataDictionary tempData)
+    private static IndexModel CreateModel(
+        OrderDbContext db,
+        RecordingWelcomeEmailSender welcomeSender,
+        out TempDataDictionary tempData,
+        NewsletterSignupLimiter? limiter = null,
+        string ipAddress = "192.0.2.1")
     {
         var httpContext = new DefaultHttpContext();
+        httpContext.Connection.RemoteIpAddress = System.Net.IPAddress.Parse(ipAddress);
         tempData = new TempDataDictionary(httpContext, new FakeTempDataProvider());
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?> { ["PublicBaseUrl"] = "https://nordly.example" })
             .Build();
-        return new IndexModel(db, welcomeSender, NullLogger<IndexModel>.Instance, configuration, TokenService)
+        return new IndexModel(db, welcomeSender, NullLogger<IndexModel>.Instance, configuration, TokenService, limiter ?? new NewsletterSignupLimiter())
         {
             PageContext = new Microsoft.AspNetCore.Mvc.RazorPages.PageContext { HttpContext = httpContext },
             TempData = tempData

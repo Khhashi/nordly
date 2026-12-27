@@ -32,6 +32,7 @@ Jeg ville forstå hva som skjer bak kulissene i en ekte nettbutikk, særlig ved 
 - Innlogging med engangskode på e-post, uten passord.
 - Handlekurv i sidepanel, fraktkalkulator, ordrehistorikk og ordrebekreftelse på e-post.
 - Koden er delt i domene, infrastruktur og web, med tester i NUnit og Playwright.
+- [Sikkerhetsgjennomgang](docs/SECURITY-REVIEW.md): fant og rettet to svakheter, i nyhetsbrevet og i cookiene.
 
 **Teknologi:** C#, .NET 10, Razor Pages · PostgreSQL, EF Core · Stripe · NUnit, Playwright · Docker, Render
 
@@ -40,6 +41,6 @@ Jeg ville forstå hva som skjer bak kulissene i en ekte nettbutikk, særlig ved 
 - [Funksjoner og sikkerhet](docs/FEATURES.md)
 - [Kjør Nordly på din maskin](docs/DEVELOPMENT.md)
 - [Arkitektur](docs/ARCHITECTURE.md) · [Testguide](docs/TESTING.md) · [Utrulling](docs/DEPLOYMENT.md)
-- [Bidra](CONTRIBUTING.md) · [Sikkerhetspolicy](SECURITY.md) · [Endringslogg](CHANGELOG.md) · [Bildekilder](docs/IMAGE-SOURCES.md)
+- [Bidra](CONTRIBUTING.md) · [Sikkerhetspolicy](SECURITY.md) · [Sikkerhetsgjennomgang](docs/SECURITY-REVIEW.md) · [Endringslogg](CHANGELOG.md) · [Bildekilder](docs/IMAGE-SOURCES.md)
 
 [MIT-lisens](LICENSE) ([engelsk original](LICENSE.en.md))

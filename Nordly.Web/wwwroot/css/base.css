@@ -88,7 +88,6 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Ramme */
 
-.announcement-bar { background: var(--mist-light); color: var(--ink); font-size: 0.8125rem; line-height: 1.4; padding: 0.5rem var(--gutter); text-align: center; text-wrap: balance; }
 
 .topbar {
   align-items: center;
@@ -105,6 +104,10 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 .topbar.is-over-hero { backdrop-filter: none; background: transparent; }
+.brand-group { align-items: center; display: inline-flex; gap: 0.6rem; }
+.demo-tag { border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: 0.75rem; font-weight: 600; line-height: 1; padding: 0.3rem 0.6rem; text-decoration: none; }
+.demo-tag:hover, .demo-tag:focus-visible { border-color: var(--ink); color: var(--ink); }
+.topbar.is-over-hero .demo-tag { background: rgb(255 255 255 / 0.6); }
 .brand { color: var(--ink); font-size: 1.85rem; font-weight: 600; letter-spacing: -0.055em; line-height: 1; text-decoration: none; }
 
 .nav-links { align-items: center; display: flex; gap: 1.75rem; }

@@ -26,7 +26,8 @@
 - Innlogging skjer med en kode som lagres som hash. Koden varer i 10 minutter, og antall forsøk er begrenset.
 - Kunden kan bare se ordre som hører til den bekreftede e-postadressen.
 - Nettleseren får bare laste inn butikkens egne skript. Andre nettsteder kan ikke vise butikken i en ramme.
+- Antall påmeldinger til nyhetsbrevet er begrenset, så skjemaet ikke kan brukes til å sende uønsket e-post.
 - Kontoer, ordre og nyhetsbrevdata slettes etter 30 dager.
 - CodeQL ser etter sikkerhetsfeil. CI stopper hvis den finner sårbare pakker.
 
-Se [sikkerhetspolicyen](../SECURITY.md) for hvordan du melder fra om sikkerhetsfeil.
+Les [sikkerhetsgjennomgangen](SECURITY-REVIEW.md) for å se hva som er funnet og rettet. Se [sikkerhetspolicyen](../SECURITY.md) for hvordan du melder fra om sikkerhetsfeil.

@@ -58,6 +58,7 @@ builder.Services.AddSingleton<PostgresDistributedCache>();
 builder.Services.AddSingleton<IDistributedCache>(serviceProvider =>
     serviceProvider.GetRequiredService<PostgresDistributedCache>());
 builder.Services.AddHostedService<DistributedCacheCleanupService>();
+builder.Services.AddSingleton<NewsletterSignupLimiter>();
 builder.Services.AddSingleton<NewsletterUnsubscribeToken>();
 builder.Services.AddScoped<NewsletterUnsubscribeLink>();
 builder.Services.AddScoped<NewsletterSignupPreparation>();
@@ -68,8 +69,11 @@ builder.Services.AddScoped<NewsletterSignupRequest>();
 builder.Services.AddScoped<PasswordlessLoginService>();
 builder.Services.AddHostedService<PasswordlessLoginCodeCleanupService>();
 builder.Services.AddHostedService<DemoDataRetentionService>();
+// Uten dette mangler cookiene Secure også når siden brukes med HTTPS. Lokalt virker appen fortsatt med HTTP.
+builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest);
 builder.Services.AddSession(options =>
 {
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
     options.IdleTimeout = TimeSpan.FromHours(2);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
