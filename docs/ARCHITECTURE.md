@@ -260,7 +260,7 @@ Identity bruker i tillegg ASP.NET Core Identity-tabeller for brukere og tilhøre
 
 ## 8. Slik virker nyhetsbrevet
 
-Påmeldingsskjemaet krever aktivt samtykke. E-postadressen normaliseres før lagring, og databasen håndhever at hver adresse bare finnes én gang. Ved ny påmelding eller reaktivering lagres tidspunktet og teksten for samtykket, og det opprettes en ny abonnementsversjon.
+Påmeldingsskjemaet krever aktivt samtykke. E-postadressen normaliseres før lagring, og databasen håndhever at hver adresse bare finnes én gang. Ved ny påmelding eller reaktivering lagres tidspunktet og teksten for samtykket, og det opprettes en ny abonnementsversjon. `NewsletterSignupLimiter` godtar høyst 5 påmeldinger per IP-adresse på 15 minutter, siden hver påmelding sender en e-post.
 
 ```mermaid
 sequenceDiagram

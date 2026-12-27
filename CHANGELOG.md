@@ -14,6 +14,11 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 - Innloggingspanelet har fått varebilder, en oversikt over hva du får med konto og «Fortsett å handle» nederst, i samme stil som handlekurven
 - Innloggingen står midt i det grønne feltet, både på PC og mobil
 
+### Sikkerhet
+- Høyst 5 påmeldinger til nyhetsbrevet per IP-adresse på 15 minutter
+- Øktcookien og CSRF-cookien får `Secure` når siden brukes med HTTPS
+- Gitleaks leter etter nøkler i git-historikken. Se [sikkerhetsgjennomgangen](docs/SECURITY-REVIEW.md)
+
 ## [1.2.0] - 2026-12-10
 
 ### Endret

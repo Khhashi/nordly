@@ -18,19 +18,22 @@ public class IndexModel : PageModel
     private readonly ILogger<IndexModel> _logger;
     private readonly IConfiguration _configuration;
     private readonly NewsletterUnsubscribeToken _unsubscribeToken;
+    private readonly NewsletterSignupLimiter _signupLimiter;
 
     public IndexModel(
         OrderDbContext db,
         IWelcomeEmailSender welcomeEmailSender,
         ILogger<IndexModel> logger,
         IConfiguration configuration,
-        NewsletterUnsubscribeToken unsubscribeToken)
+        NewsletterUnsubscribeToken unsubscribeToken,
+        NewsletterSignupLimiter signupLimiter)
     {
         _db = db;
         _welcomeEmailSender = welcomeEmailSender;
         _logger = logger;
         _configuration = configuration;
         _unsubscribeToken = unsubscribeToken;
+        _signupLimiter = signupLimiter;
     }
 
     public IReadOnlyList<StoreProduct> Products => StorefrontCatalog.Products;
@@ -106,6 +109,12 @@ public class IndexModel : PageModel
         catch (FormatException)
         {
             TempData["NewsletterError"] = "Skriv inn en gyldig e-postadresse.";
+            return RedirectToPage(null, null, "newsletter");
+        }
+
+        if (!_signupLimiter.TryAcquire(HttpContext))
+        {
+            TempData["NewsletterError"] = "For mange påmeldinger på kort tid. Vent litt og prøv igjen.";
             return RedirectToPage(null, null, "newsletter");
         }
 
